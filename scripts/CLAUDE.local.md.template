@@ -1,0 +1,10 @@
+# MKPC — Local overrides
+
+This checkout runs the web container on host port **{{PORT}}** instead of the default 8080, so a parallel agent can keep 8080.
+
+- Docker: the local-only [docker-compose.override.yml](docker-compose.override.yml) (git-ignored) renames the project to `{{NAME}}`, overrides `container_name` to `{{CONTAINER_NAME}}`, and remaps the host port via `ports: !override`. The rename is what keeps this stack from colliding with sibling checkouts that would otherwise share project name `mkpc` and container name `mkpc_web`. The tracked [docker-compose.yml](docker-compose.yml) is unchanged. Site is at http://localhost:{{PORT}}.
+- Playwright: [playwright.config.ts](playwright.config.ts) reads `BASE_URL` from the environment, defaulting to `http://127.0.0.1:8080`. Run tests against this checkout with:
+
+  ```
+  BASE_URL=http://127.0.0.1:{{PORT}} npx playwright test
+  ```

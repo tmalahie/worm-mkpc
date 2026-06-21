@@ -1,0 +1,28 @@
+# GENERATED — do not edit the rendered docker-compose.override.yml in each
+# worktree. Edit this template at ~/.worm/projects/mkpc/scripts/, then re-run
+# the warm-up hook (worm switch <current-branch>, or worm init --force on Slot 0).
+# Placeholders: {{NAME}}, {{CONTAINER_NAME}}, {{PORT}}, {{UPLOADS_ROOT}}
+name: {{NAME}}
+services:
+    web:
+        container_name: {{CONTAINER_NAME}}
+        ports: !override
+            - "{{PORT}}:80"
+        depends_on: !reset null
+        networks:
+            - mkpc_shared
+        volumes: !override
+            - .:/var/www/html
+            - {{UPLOADS_ROOT}}/avatars:/var/www/html/images/avatars
+            - {{UPLOADS_ROOT}}/uploads:/var/www/html/images/uploads
+            - {{UPLOADS_ROOT}}/sprites/uploads:/var/www/html/images/sprites/uploads
+            - {{UPLOADS_ROOT}}/creation_icons:/var/www/html/images/creation_icons
+            - ./docker/php/config:/var/www/html/php/includes/config
+            - ./docker/php/scripts:/root/scripts
+    db:
+        profiles:
+            - disabled
+networks:
+    mkpc_shared:
+        external: true
+        name: mkpc-shared_default

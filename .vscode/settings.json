@@ -1,0 +1,12 @@
+{
+  "files.watcherExclude": {
+    "scripts/mk.*.js": true
+  },
+  "files.exclude": {
+    "scripts/mk.*.js": true
+  },
+  "search.exclude": {
+    "scripts/mk.*.js": true
+  },
+  "editor.formatOnSave": false
+}

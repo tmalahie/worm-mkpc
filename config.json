@@ -1,0 +1,30 @@
+{
+  "shared_paths": [
+    ".mcp.json",
+    "CLAUDE.md",
+    ".claude/commands",
+    ".claude/docs",
+    ".vscode"
+  ],
+  "env": {
+    "file": ".env.worm",
+    "vars": {
+      "PORT": "{{ 8080 + index }}",
+      "NAME": "mkpc-{{ index }}",
+      "CONTAINER_NAME": "mkpc{{ index }}_web"
+    }
+  },
+  "hooks": {
+    "on_create": "bash \"$WORM_PROJECT_ROOT/.worm/scripts/setup.sh\"",
+    "on_remove": "docker compose down --remove-orphans"
+  },
+  "recipes": {
+    "sandbox": {
+      "tools": ["python3", "python3-venv", "php-cli", "jq", "rsync", "ripgrep", "ca-certificates", "curl"],
+      "neverSandbox": ["node", "npm", "npx", "pnpm", "yarn"]
+    },
+    "syncPermissions": {},
+    "shareHistory": {},
+    "shareMemory": {}
+  }
+}
